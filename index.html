@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vote for Kryos</title>
+<style>
+  :root { --accent:#cf2192; --accent2:#7b2ff7; --bg:#0e0b14; --card:#171221; --text:#f3eefb; --muted:#a99fc0; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%, #24123a 0%, var(--bg) 60%); color:var(--text); padding:24px;
+  }
+  .card {
+    width:100%; max-width:420px; background:var(--card); border:1px solid #2a2140; border-radius:18px;
+    padding:32px 28px; box-shadow:0 20px 60px rgba(0,0,0,.5); text-align:center;
+  }
+  .logo { font-size:34px; font-weight:800; letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text;
+    background-clip:text; color:transparent; margin:0 0 4px; }
+  .tag { color:var(--muted); margin:0 0 24px; font-size:14px; }
+  label { display:block; text-align:left; font-size:13px; color:var(--muted); margin:0 0 6px; }
+  input {
+    width:100%; padding:14px 16px; font-size:16px; border-radius:12px; border:1px solid #35294f;
+    background:#100c1a; color:var(--text); outline:none; transition:border-color .15s;
+  }
+  input:focus { border-color:var(--accent); }
+  button {
+    width:100%; margin-top:18px; padding:15px; font-size:16px; font-weight:700; border:0; border-radius:12px;
+    cursor:pointer; color:#fff; background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:transform .08s, opacity .15s;
+  }
+  button:hover { opacity:.92; } button:active { transform:translateY(1px); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .note { margin-top:18px; font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .note b { color:var(--text); }
+  .err { color:#ff6b8b; font-size:13px; margin-top:10px; min-height:18px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1 class="logo">KRYOS</h1>
+    <p class="tag">Vote to support the server — your votes are saved for launch!</p>
+
+    <label for="user">In-game username</label>
+    <input id="user" type="text" placeholder="Your username" autocomplete="off" maxlength="12"
+           autocapitalize="off" spellcheck="false">
+    <div class="err" id="err"></div>
+
+    <button id="go">Vote for Kryos</button>
+
+    <p class="note">
+      Enter the <b>exact</b> username you'll use in-game. Every vote is saved to your name —
+      claim them all at launch with <b>::voted</b>. You can vote again every 24 hours.
+    </p>
+  </div>
+
+<script>
+  var VOTE_BASE = "https://www.rulocus.com/top-rsps-list/kryos/vote";
+  var input = document.getElementById("user");
+  var err = document.getElementById("err");
+
+  function vote() {
+    var name = input.value.trim().replace(/\s+/g, "_");
+    if (!name) { err.textContent = "Please enter your username."; input.focus(); return; }
+    if (!/^[A-Za-z0-9_]{1,12}$/.test(name)) {
+      err.textContent = "Only letters, numbers, spaces and underscores (max 12).";
+      return;
+    }
+    err.textContent = "";
+    var enc = encodeURIComponent(name);
+    window.location.href = VOTE_BASE + "?callback=" + enc + "&username=" + enc;
+  }
+
+  document.getElementById("go").addEventListener("click", vote);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") vote(); });
+  input.focus();
+</script>
+</body>
+</html>
